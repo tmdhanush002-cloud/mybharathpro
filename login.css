@@ -1,0 +1,153 @@
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:Arial, sans-serif;
+  background:linear-gradient(135deg,#0f2027,#1c2b36,#243b55);
+  padding:20px;
+}
+
+/* Floating background glow */
+body::before{
+  content:"";
+  position:absolute;
+  width:600px;
+  height:600px;
+  background:radial-gradient(circle,#00f7ff,#ff00ff);
+  filter:blur(120px);
+  animation:float 6s infinite alternate ease-in-out;
+  z-index:-1;
+}
+
+@keyframes float{
+  from{ transform:translate(-100px,-100px); }
+  to{ transform:translate(100px,100px); }
+}
+
+/* Login Box */
+.login-container{
+  position:relative;
+  background:rgba(255,255,255,0.1);
+  backdrop-filter:blur(15px);
+  padding:40px;
+
+  width:380px;        /* fixed desktop size */
+  max-width:95vw;     /* shrink only on small screens */
+
+  border-radius:20px;
+  text-align:center;
+  color:white;
+  box-shadow:0 0 40px rgba(0,255,255,0.5);
+  animation:pop 0.8s ease;
+}
+
+@keyframes pop{
+  from{ transform:scale(0.7); opacity:0; }
+  to{ transform:scale(1); opacity:1; }
+}
+
+/* Inputs */
+input{
+  width:100%;
+  padding:12px;
+  margin:12px 0;
+  border:none;
+  border-radius:10px;
+  outline:none;
+  box-sizing: border-box;
+}
+
+/* Role Title */
+.role-title{
+  margin-top:20px;
+  font-size:20px;
+  font-weight:bold;
+  color:white;
+}
+
+/* Role Grid */
+.roles{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+  margin:20px 0;
+}
+
+/* Role Cards */
+.role-card{
+  padding:15px;
+  border-radius:12px;
+  background:rgba(255,255,255,0.1);
+  text-align:center;
+  cursor:pointer;
+  font-weight:bold;
+  color:white;
+  transition:0.3s;
+  border:2px solid transparent;
+}
+
+.role-card input{
+  display:none;
+}
+
+.role-card:hover{
+  background:rgba(255,255,255,0.2);
+  transform:scale(1.05);
+}
+
+/* When Selected */
+.role-card input:checked + span{
+  color:#00ffcc;
+}
+
+.role-card:has(input:checked){
+  border:2px solid #00f7ff;
+  box-shadow:0 0 15px #00f7ff;
+}
+
+/* Login Button */
+.login-btn{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:10px;
+  background:linear-gradient(90deg,#00f7ff,#ff00ff);
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.4s;
+}
+
+.login-btn:hover{
+  transform:scale(1.05);
+  box-shadow:0 0 20px #00f7ff;
+}
+
+/* Switch Buttons */
+.switch-buttons{
+  margin:15px 0;
+  display:flex;
+  gap:10px;
+  justify-content:center;
+}
+
+.switch-buttons button{
+  padding:6px 15px;
+  border:none;
+  border-radius:20px;
+  cursor:pointer;
+}
+
+/* Mobile Responsive */
+@media (max-width: 480px){
+  .login-container{
+    width:90%;
+    padding:25px;
+  }
+
+  .roles{
+    grid-template-columns:1fr;
+  }
+}
